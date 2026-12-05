@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CUSTOM-DOMAIN-APP/.github/HEAD/profile/images/customdomain-mark-dark.png">
-    <img src="https://raw.githubusercontent.com/CUSTOM-DOMAIN-APP/.github/HEAD/profile/images/customdomain-mark.png" alt="CustomDomain" width="72">
+    <img src="https://raw.githubusercontent.com/CUSTOM-DOMAIN-APP/.github/HEAD/profile/images/customdomain-mark.png" alt="CustomDomain™" width="72">
   </picture>
 </p>
 
@@ -21,7 +21,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CUSTOM-DOMAIN-APP/.github/HEAD/profile/images/widget-hero-dark.png">
-    <img src="https://raw.githubusercontent.com/CUSTOM-DOMAIN-APP/.github/HEAD/profile/images/widget-hero-light.png" alt="The CustomDomain widget open inside a product, asking the user to connect their domain" width="900">
+    <img src="https://raw.githubusercontent.com/CUSTOM-DOMAIN-APP/.github/HEAD/profile/images/widget-hero-light.png" alt="The CustomDomain™ widget open inside a product, asking the user to connect their domain" width="900">
   </picture>
 </p>
 
