@@ -74,15 +74,13 @@ lives, picks the best rail it can use for that provider, writes the records, wat
 DNS until they resolve to the intended values, and issues a certificate at a managed edge that
 then terminates TLS for that hostname.
 
-- **Connects a domain in about thirty seconds** on the one-click authorization path, from the
-  moment the user types it to the moment the hostname serves HTTPS.
-- **Covers 178 DNS and registrar providers** through a single census, with exactly 62 of them
-  configured fully automatically (55 by scoped API token, 6 by provider OAuth, 1 by Domain
-  Connect) and no dead end for the other 116, which fall back to a guided manual flow whose
-  records are verified automatically once they appear.
-- **Issues and renews real Let's Encrypt certificates** at the edge. Verified end to end in
-  July 2026 against a live connected domain: a browser-trusted production certificate, valid
-  chain, issued on first handshake and cached thereafter.
+- **Connects a domain in one flow**, from the moment the user types it to the moment the
+  hostname serves HTTPS.
+- **Covers a broad census of DNS and registrar providers.** Many are configured automatically
+  (by scoped API token, provider OAuth or Domain Connect), and there is no dead end for the
+  rest, which fall back to a guided manual flow whose records are verified automatically once
+  they appear. The live list is at `https://api.customdomain.ai/v1/providers/census`.
+- **Issues and renews certificates** at the edge, on the first handshake, and caches them.
 - **Proves control without a verification chore.** There is no separate ownership challenge to
   paste. Control is established by the rail that writes the records (an authorization at the
   provider, a one-click apply, or a scoped token), or by the records showing up in the
@@ -90,17 +88,14 @@ then terminates TLS for that hostname.
 - **Handles email domains through the same flow**, writing MX, SPF, DKIM and DMARC records
   from server-side templates rather than asking anyone to hand-assemble an SPF string.
 - **Gives AI agents a first-class path.** The hosted MCP server at `https://mcp.customdomain.ai/mcp`
-  (version 0.6.0) exposes twenty tools over streamable HTTP, speaks protocol revision `2025-06-18`, and is listed in the
-  official MCP registry as `ai.customdomain/mcp`. No tool accepts a raw DNS record as input, which closes
+  exposes its tools over streamable HTTP and is listed in the official MCP registry as
+  `ai.customdomain/mcp`. No tool accepts a raw DNS record as input, which closes
   off the prompt-injection paths that would otherwise end in arbitrary DNS writes.
-- **Isolates tenants strictly.** A July 2026 black-box production audit walked the API as a
-  second tenant and got `404` on every resource belonging to the first, with no cross-tenant
-  leakage found.
+- **Isolates tenants strictly.** A workspace cannot read another workspace's resources.
 
-All 18 of the platform's Domain Connect templates are merged upstream into the
-[Domain-Connect/Templates](https://github.com/Domain-Connect/Templates) registry (`#1323`,
-`#1340`, and the 16 template catalog in `#1346`), which is what lets a supporting provider apply
-the record set from its own dashboard rather than from ours.
+The platform's Domain Connect templates are merged upstream into the
+[Domain-Connect/Templates](https://github.com/Domain-Connect/Templates) registry, which is what
+lets a supporting provider apply the record set from its own dashboard rather than from ours.
 
 Pricing starts at [$10 a month](https://customdomain.ai/pricing) (Starter, ten domain
 connections a year) after a 14 day free trial, and a new workspace connects its first ten
@@ -220,7 +215,7 @@ runs; the layer boundaries are about who renders what.
 |---|---|---|---|
 | Organization profile | GitHub, from `profile/README.md` | This repository | The 30-second pitch and the map of every repository |
 | Community health defaults | GitHub, from the root `*.md` files | This repository | One security policy, one contributing guide, one support route, inherited org-wide |
-| Documentation site | Fumadocs and Next.js in the `docs` repository | [`CUSTOM-DOMAIN-APP/docs`](https://github.com/CUSTOM-DOMAIN-APP/docs) | 100+ MDX pages: guides, concepts, and 60+ API reference pages |
+| Documentation site | Fumadocs and Next.js in the `docs` repository | [`CUSTOM-DOMAIN-APP/docs`](https://github.com/CUSTOM-DOMAIN-APP/docs) | MDX pages: guides, concepts and the API reference |
 | Product surfaces | The private product monorepo | `CUSTOM-DOMAIN-APP/custom-domains` | The console, REST API, edge, widget and MCP server |
 
 The important property is that no layer copies another. The docs site reads its own `content/`
@@ -235,8 +230,8 @@ The organization's repositories, one product. Public unless noted.
 | Repository | Language | What it holds |
 |---|---|---|
 | [`docs`](https://github.com/CUSTOM-DOMAIN-APP/docs) | MDX | The documentation source of truth, plus the Fumadocs renderer in `site/` that serves docs.customdomain.ai |
-| [`customdomain-sdk`](https://github.com/CUSTOM-DOMAIN-APP/customdomain-sdk) | TypeScript | The browser SDK (`customdomain-js`), the React wrapper (`@customdomain/react`), and the widget bundle they load. Both packages are 0.5.4 on npm |
-| [`customdomain-mcp`](https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp) | Markdown | The hosted MCP server's public face: endpoint `https://mcp.customdomain.ai/mcp`, server version 0.6.0, twenty tools, auth model, setup for Claude, Cursor, VS Code, GitHub Copilot and ChatGPT |
+| [`customdomain-sdk`](https://github.com/CUSTOM-DOMAIN-APP/customdomain-sdk) | TypeScript | The browser SDK (`customdomain-js`), the React wrapper (`@customdomain/react`), and the widget bundle they load |
+| [`customdomain-mcp`](https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp) | Markdown | The hosted MCP server's public face: endpoint `https://mcp.customdomain.ai/mcp`, the tool list, auth model, setup for Claude, Cursor, VS Code, GitHub Copilot and ChatGPT |
 | [`custom-domain-checks`](https://github.com/CUSTOM-DOMAIN-APP/custom-domain-checks) | JavaScript | DNS and SSL health checks for GitHub Pages custom domains, as a GitHub Action and a GitHub App: DNS resolution, target correctness, CAA, certificate expiry, HTTPS enforcement. The Action runs today; the App's service is deployed, the App is not registered on GitHub yet |
 | [`awesome-custom-domains`](https://github.com/CUSTOM-DOMAIN-APP/awesome-custom-domains) | Markdown | The curated map of the category: managed services, DIY building blocks, protocols, examples |
 | [`connect-domain-for-website-builders`](https://github.com/CUSTOM-DOMAIN-APP/connect-domain-for-website-builders) | Markdown | Custom domains for website builders: records, verification, TLS at tenant scale, connect-flow UX, Vercel, Caddy and Cloudflare for SaaS compared |
@@ -265,8 +260,7 @@ a browser.
                                      Connect · guided manual)
                                               │
                                               ▼
-                                     edge issues Let's Encrypt cert
-                                     (TLS-ALPN-01 :443 · HTTP-01 :80)
+                                     edge issues the certificate
                                               │
                                               ▼
                                     hostname serves HTTPS  ──►  status: live
@@ -282,7 +276,7 @@ a browser.
    once a minute and compares each record against public DNS by value, not merely by presence.
    Polling faster than that gains nothing.
 4. **Issue.** Once the connection reaches `live` or `propagating`, the edge asks the control
-   plane whether the hostname is approved, then issues a Let's Encrypt certificate on the first
+   plane whether the hostname is approved, then issues a certificate on the first
    TLS handshake and caches it.
 5. **Serve.** The edge terminates TLS for the customer hostname and proxies to your origin.
 
@@ -355,8 +349,8 @@ deployed:
 
 ```bash
 curl -s https://api.customdomain.ai/v1/config
-# {"api_version":"v1","env":"production","products":["connect","secure","sell","power","monitor","mcp"],
-#  "service":"customdomain-control-plane","version":"0.1.448"}    (as returned on 2026-09-26)
+# {"api_version":"v1","env":"production",
+#  "service":"customdomain-control-plane","version":"<build>"}
 ```
 
 ## Testing
@@ -413,8 +407,8 @@ Questions and ideas belong in
 ## Related
 
 - [docs](https://github.com/CUSTOM-DOMAIN-APP/docs): the CustomDomain™ documentation source, rendered at [docs.customdomain.ai](https://docs.customdomain.ai/docs)
-- [customdomain-sdk](https://github.com/CUSTOM-DOMAIN-APP/customdomain-sdk): the browser SDK `customdomain-js` and the React wrapper `@customdomain/react`, 0.5.4 on npm
-- [customdomain-mcp](https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp): the hosted MCP server at `https://mcp.customdomain.ai/mcp`, version 0.6.0, twenty tools
+- [customdomain-sdk](https://github.com/CUSTOM-DOMAIN-APP/customdomain-sdk): the browser SDK `customdomain-js` and the React wrapper `@customdomain/react`
+- [customdomain-mcp](https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp): the hosted MCP server at `https://mcp.customdomain.ai/mcp`
 - [custom-domain-checks](https://github.com/CUSTOM-DOMAIN-APP/custom-domain-checks): DNS and SSL health checks for GitHub Pages custom domains, as a GitHub Action and a GitHub App (not registered on GitHub yet)
 - [awesome-custom-domains](https://github.com/CUSTOM-DOMAIN-APP/awesome-custom-domains): the curated list of the category, including the alternatives to this product
 - [customdomain-brand-kit](https://github.com/CUSTOM-DOMAIN-APP/customdomain-brand-kit): the name rule, mark, palette and type
