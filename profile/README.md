@@ -94,10 +94,12 @@ goes live on your product with HTTPS.
 
 ## Pricing
 
-| Starter | Startup | Growth | Premium | Enterprise |
-|:-:|:-:|:-:|:-:|:-:|
-| **$10** a month | **$149** a month | **$649** a month | Talk to us | Talk to us |
-| 10 domains a year | 600 a year | 600 a year, then metered | 12,000 a year | 12,000 a year, then metered |
+| Core | Scale | Enterprise |
+|:-:|:-:|:-:|
+| **$99** a month | **$899** a month | Talk to us |
+| Includes 100 domains connected each month | Includes 1,000 domains connected each month | Agreed in your contract |
+
+Sandbox is free for testing. Past the included domains, connections keep working and are recorded.
 
 <p align="center"><a href="https://customdomain.ai/pricing">See every plan</a></p>
 
